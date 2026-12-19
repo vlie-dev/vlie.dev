@@ -3,58 +3,189 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Vlie</title>
-    <meta name="description" content="A headless semantic platform for the JVM ecosystem. High performance, low memory footprint, zero JVM at runtime.">
-    
-    <meta property="og:title" content="Vlie">
-    <meta property="og:description" content="A headless semantic platform for the JVM ecosystem. High performance, low memory footprint, zero JVM at runtime. Built in Rust.">
+
+    <title>Vlie: Java and Kotlin type checker and language server in Rust</title>
+    <meta name="description" content="One native Rust binary, no JVM at runtime. Diagnostics, navigation, completion, and refactorings over LSP, CLI, and MCP. Apache-2.0 alpha in January 2027.">
+    <link rel="canonical" href="https://vlie.dev/">
+
+    <meta property="og:title" content="Vlie: Java and Kotlin type checker and language server in Rust">
+    <meta property="og:description" content="One native Rust binary, no JVM at runtime. Diagnostics, navigation, completion, and refactorings over LSP, CLI, and MCP. Apache-2.0 alpha in January 2027.">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vlie.dev/">
     <meta name="twitter:card" content="summary">
+    <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#1e1e2e">
+
+    <script>
+        // Pick the Catppuccin flavor before first paint: the saved choice,
+        // or Latte / Mocha by the system's light / dark setting.
+        (function () {
+            var flavors = ["latte", "frappe", "macchiato", "mocha"];
+            var saved = null;
+            try { saved = localStorage.getItem("theme"); } catch (e) {}
+            var light = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches;
+            var theme = flavors.indexOf(saved) >= 0 ? saved : (light ? "latte" : "mocha");
+            document.documentElement.setAttribute("data-theme", theme);
+        })();
+    </script>
 
     <script data-goatcounter="https://vlie.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
     <style>
+        /* Catppuccin flavors: https://catppuccin.com/palette */
         :root {
             --bg-color: #1e1e2e;
             --text-color: #cdd6f4;
+            --strong-color: #fff;
             --accent-color: #89b4fa;
             --prompt-color: #a6e3a1;
-            --dimmed-color: #6c7086;
+            --dimmed-color: #9399b2;
+            color-scheme: dark;
             /* Reliable system monospace stack */
             --font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+        :root[data-theme="macchiato"] {
+            --bg-color: #24273a;
+            --text-color: #cad3f5;
+            --accent-color: #8aadf4;
+            --prompt-color: #a6da95;
+            --dimmed-color: #939ab7;
+        }
+        :root[data-theme="frappe"] {
+            --bg-color: #303446;
+            --text-color: #c6d0f5;
+            --accent-color: #8caaee;
+            --prompt-color: #a6d189;
+            --dimmed-color: #949cbb;
+        }
+        :root[data-theme="latte"] {
+            --bg-color: #eff1f5;
+            --text-color: #4c4f69;
+            --strong-color: #1e1e2e;
+            --accent-color: #1e66f5;
+            --prompt-color: #40a02b;
+            --dimmed-color: #6c6f85;
+            color-scheme: light;
+        }
+        /* Without scripts, follow the system setting. */
+        @media (prefers-color-scheme: light) {
+            :root:not([data-theme]) {
+                --bg-color: #eff1f5;
+                --text-color: #4c4f69;
+                --strong-color: #1e1e2e;
+                --accent-color: #1e66f5;
+                --prompt-color: #40a02b;
+                --dimmed-color: #6c6f85;
+                color-scheme: light;
+            }
         }
         body {
             background-color: var(--bg-color);
             color: var(--text-color);
             font-family: var(--font-family);
-            line-height: 1.3;
+            line-height: 1.45;
             padding: 2rem;
-            max-width: 600px;
+            max-width: 640px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
             justify-content: center;
             min-height: 80vh;
         }
+        h1 {
+            color: var(--strong-color);
+            font-size: 1.6rem;
+            line-height: 1.2;
+            margin: 0 0 1.3rem;
+        }
+        h2 {
+            color: var(--strong-color);
+            font-size: 1rem;
+            margin: 2rem 0 1.3rem;
+        }
+        p {
+            margin: 0 0 1.3rem;
+        }
+        a {
+            color: var(--accent-color);
+        }
         .prompt::before {
             content: "~ > ";
             color: var(--prompt-color);
             font-weight: bold;
         }
-        .command {
-            color: #fff;
-            font-weight: bold;
+        footer {
+            color: var(--dimmed-color);
+            margin-top: 2.6rem;
         }
-        p {
-            margin-bottom: 1.3rem;
+        footer p {
+            margin-bottom: 0.4rem;
+        }
+        footer a {
+            color: inherit;
+        }
+        .corner {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--dimmed-color);
+        }
+        .themes {
+            position: relative;
+            display: flex;
+        }
+        .themes[hidden], .themes-menu[hidden] {
+            display: none;
+        }
+        .corner a, .themes-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.7rem;
+            height: 1.7rem;
+            color: inherit;
+        }
+        .corner button {
+            background: none;
+            border: 0;
+            padding: 0;
+            font: inherit;
+            cursor: pointer;
+        }
+        .corner a:hover, .themes-toggle:hover, .themes-toggle[aria-expanded="true"] {
+            color: var(--text-color);
+        }
+        .themes-menu {
+            position: absolute;
+            top: 2rem;
+            right: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 0.3rem 0;
+            background-color: var(--bg-color);
+            border: 1px solid var(--dimmed-color);
+        }
+        .themes-menu button {
+            padding: 0.15rem 0.9rem 0.15rem 0.6rem;
+            color: var(--text-color);
+            text-align: left;
+            white-space: nowrap;
+        }
+        .themes-menu button::before {
+            content: "  ";
+            white-space: pre;
+        }
+        .themes-menu button[aria-pressed="true"]::before {
+            content: "* ";
+        }
+        .themes-menu button:hover {
+            color: var(--strong-color);
         }
         .dimmed {
             color: var(--dimmed-color);
-        }
-        .last {
-            margin-top: 1.3rem;
         }
         .cursor {
             display: inline-block;
@@ -75,24 +206,111 @@
 </head>
 <body>
 
-    <div>
-        <div class="prompt"><span class="command">vlie --info</span></div>
+    <nav class="corner">
+        <span class="themes" hidden>
+            <button type="button" class="themes-toggle" title="Theme" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
+                <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 0 0 13z" fill="currentColor"/></svg>
+            </button>
+            <span class="themes-menu" hidden>
+                <button type="button" data-theme="auto">auto</button>
+                <button type="button" data-theme="latte">latte</button>
+                <button type="button" data-theme="frappe">frappé</button>
+                <button type="button" data-theme="macchiato">macchiato</button>
+                <button type="button" data-theme="mocha">mocha</button>
+            </span>
+        </span>
+        <a href="https://github.com/vlie-dev/vlie" title="Vlie on GitHub" aria-label="Vlie on GitHub">
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        </a>
+    </nav>
 
-        <p>A headless semantic platform for the JVM ecosystem.<br>
-        Multi-language. High performance, low memory footprint, zero JVM at runtime.</p>
-        
-        <p>Code intelligence, deterministic analysis, and semantics-aware transformations.<br>
-        Three interfaces, one engine: CLI (pipelines), LSP (editors), MCP (AI agents).</p>
-        
-        <p>Written in Rust. Extensible via Starlark.</p>
+    <main>
+        <h1>Vlie</h1>
 
-        <p class="dimmed">Status: work in progress.</p>
+        <p>A native type checker and language server for Java and Kotlin, written in Rust—one binary, no JVM at runtime.</p>
 
-        <div class="prompt"><span class="command">cat links.txt</span></div>
-        <p>Follow updates: <a href="https://github.com/retran" target="_blank">github.com/retran</a></p>
+        <h2 class="prompt">vlie --why</h2>
 
-        <div class="prompt last"><span class="cursor"></span></div>
-    </div>
+        <p>Outside a full IDE, Java and Kotlin tooling is heavy and uneven. Language servers keep a memory-hungry JVM resident, while Kotlin support trails far behind Java's. Calling the compiler on every change breaks interactive flow and slows agent loops.</p>
+
+        <p>Real repositories rarely stop at one language or plain source files. Application code lives alongside build scripts, configuration, and embedded queries—context that is usually scattered across separate tools or stays locked behind a GUI.</p>
+
+        <h2 class="prompt">vlie --what</h2>
+
+        <p>Vlie builds a single semantic model for Java 8–27 and Kotlin 1.0–2.5, tested against javac and kotlinc. It links source code to pom.xml, build.gradle.kts, Android XML, and inline SQL. Diagnostics, navigation, completion, quick fixes, and refactorings run on the same engine across every interface: LSP for editors, a CLI with SARIF output for terminals and CI, and MCP for coding agents.</p>
+
+        <p>WebAssembly plugins model frameworks and compiler extensions such as Lombok, Spring, and Compose, while Starlark rules add custom checks and scripted bulk rewrites. Maven and Gradle still run compilation and codegen on the JVM; when the build changes, vlie sync reads their modules, classpaths, and generated sources, and analysis runs natively from there.</p>
+
+        <h2 class="prompt">vlie --when</h2>
+
+        <p>The alpha is set for January 2027, shipping with MCP, plugins, and scripting from day one. Framework support and ecosystem coverage will mature in the open. Watch <a href="https://github.com/vlie-dev/vlie">github.com/vlie-dev/vlie</a> for the Apache-2.0 source release.</p>
+
+        <p class="dimmed">The name is pronounced "vlee" and comes from Vlieland, an island in the north of the Netherlands.</p>
+
+        <div class="prompt"><span class="cursor"></span></div>
+    </main>
+
+    <footer>
+        <p>© 2026 Andrew Vasilyev. Colors by <a href="https://catppuccin.com">Catppuccin</a>.</p>
+    </footer>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var box = document.querySelector(".themes");
+            var buttons = box.querySelectorAll("button[data-theme]");
+            var toggle = box.querySelector(".themes-toggle");
+            var menu = box.querySelector(".themes-menu");
+            function show(open) {
+                menu.hidden = !open;
+                toggle.setAttribute("aria-expanded", open ? "true" : "false");
+            }
+            toggle.addEventListener("click", function () { show(menu.hidden); });
+            document.addEventListener("click", function (e) {
+                if (!box.contains(e.target)) show(false);
+            });
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape") show(false);
+            });
+            var meta = document.querySelector('meta[name="theme-color"]');
+            var flavors = ["latte", "frappe", "macchiato", "mocha"];
+            var system = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
+            var choice = "auto";
+            try {
+                var saved = localStorage.getItem("theme");
+                if (flavors.indexOf(saved) >= 0) choice = saved;
+            } catch (e) {}
+
+            // "auto" follows the system: Latte when it is light, Mocha when dark.
+            function apply() {
+                var theme = choice !== "auto" ? choice : (system && system.matches ? "latte" : "mocha");
+                root.setAttribute("data-theme", theme);
+                for (var i = 0; i < buttons.length; i++) {
+                    var on = buttons[i].getAttribute("data-theme") === choice;
+                    buttons[i].setAttribute("aria-pressed", on ? "true" : "false");
+                }
+                meta.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg-color").trim());
+            }
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].addEventListener("click", function () {
+                    choice = this.getAttribute("data-theme");
+                    try {
+                        if (choice === "auto") localStorage.removeItem("theme");
+                        else localStorage.setItem("theme", choice);
+                    } catch (e) {}
+                    apply();
+                    show(false);
+                });
+            }
+            // Follow the system when it switches while the page is open.
+            if (system) {
+                if (system.addEventListener) system.addEventListener("change", apply);
+                else if (system.addListener) system.addListener(apply);
+            }
+            apply();
+            box.hidden = false;
+        })();
+    </script>
 
 </body>
 </html>
