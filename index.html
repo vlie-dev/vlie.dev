@@ -6,8 +6,16 @@
 
     <title>Vlie: Native Rust type checker and language server for Java and Kotlin</title>
     <meta name="description" content="Compiler-accurate Java (8–27) and Kotlin (2.0–2.5) type checker and language server in Rust. No JVM at runtime. LSP, CLI (SARIF), MCP, Starlark, and WebAssembly plugins.">
+    <meta name="author" content="Andrew Vasilyev">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://vlie.dev/">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="me" href="https://github.com/vlie-dev">
 
+    <meta property="og:site_name" content="Vlie">
+    <meta property="og:locale" content="en_US">
     <meta property="og:title" content="Vlie: Native Rust type checker and language server for Java and Kotlin">
     <meta property="og:description" content="Compiler-accurate Java and Kotlin type checker and language server in Rust. No JVM at runtime. LSP, CLI (SARIF), MCP, Starlark, and WebAssembly plugins.">
     <meta property="og:type" content="website">
@@ -26,20 +34,57 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Vlie",
-        "url": "https://vlie.dev/",
-        "codeRepository": "https://github.com/vlie-dev/vlie",
-        "description": "Native Rust type checker and language server for Java and Kotlin with no JVM at runtime. Exposes diagnostics, navigation, completion, and verified refactorings over LSP, CLI (SARIF), and MCP.",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Linux, macOS, Windows",
-        "programmingLanguage": "Rust",
-        "license": "https://www.apache.org/licenses/LICENSE-2.0",
-        "author": {
-            "@type": "Person",
-            "name": "Andrew Vasilyev",
-            "url": "https://retran.me"
-        }
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://vlie.dev/#website",
+                "name": "Vlie",
+                "url": "https://vlie.dev/",
+                "inLanguage": "en",
+                "description": "Native Rust type checker and language server for Java and Kotlin with no JVM at runtime."
+            },
+            {
+                "@type": "SoftwareApplication",
+                "@id": "https://vlie.dev/#software",
+                "name": "Vlie",
+                "alternateName": ["vlie-dev", "vlied"],
+                "url": "https://vlie.dev/",
+                "downloadUrl": "https://github.com/vlie-dev/vlie/releases",
+                "codeRepository": "https://github.com/vlie-dev/vlie",
+                "softwareVersion": "0.0.4-pre-alpha",
+                "description": "Native Rust type checker and language server for Java (8–27) and Kotlin (2.0–2.5) with no JVM at runtime. Compiler-accurate diagnostics, navigation, completion, and verified atomic refactorings over LSP 3.18, CLI (SARIF), and MCP.",
+                "applicationCategory": "DeveloperApplication",
+                "applicationSubCategory": "Language Server and Static Type Checker",
+                "operatingSystem": "Linux, macOS, Windows",
+                "programmingLanguage": "Rust",
+                "keywords": "Java type checker, Kotlin type checker, Rust language server, LSP, MCP, Model Context Protocol, SARIF, static analysis, Starlark, WebAssembly, Maven, Gradle, Bazel, Lombok, Neovim, coding agents, no JVM",
+                "featureList": [
+                    "Unified semantic model for Java 8–27 and Kotlin 2.0–2.5 verified against javac and kotlinc",
+                    "Zero JVM at runtime via thin vlie CLI and warm vlied daemon with Salsa and LMDB",
+                    "Shared indexes across Git worktrees",
+                    "Maven, Gradle, and Bazel project sync",
+                    "LSP 3.18, CLI with SARIF/GitHub/GitLab output, and MCP server for coding agents",
+                    "Atomic verified refactorings and fixes",
+                    "Starlark scripts (including Lombok 1.18) and WebAssembly Component Model plugins"
+                ],
+                "license": "https://www.apache.org/licenses/LICENSE-2.0",
+                "isAccessibleForFree": true,
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                },
+                "sameAs": [
+                    "https://github.com/vlie-dev/vlie",
+                    "https://github.com/vlie-dev"
+                ],
+                "author": {
+                    "@type": "Person",
+                    "name": "Andrew Vasilyev",
+                    "url": "https://retran.me"
+                }
+            }
+        ]
     }
     </script>
 
@@ -279,7 +324,7 @@
     <main>
         <h1>Vlie</h1>
 
-        <p>A native Rust type checker and language server for Java and Kotlin—compiler-accurate diagnostics, navigation, and verified refactorings with no JVM at runtime.</p>
+        <p>A native Rust type checker and language server for Java® and Kotlin®—compiler-accurate diagnostics, navigation, and verified refactorings with no JVM at runtime.</p>
 
         <h2 class="prompt">vlie --why</h2>
 
@@ -311,7 +356,7 @@ vlie agent setup</code></pre>
 
     <footer>
         <p>© 2026 Andrew Vasilyev. Colors by <a href="https://catppuccin.com">Catppuccin</a>.</p>
-        <p>Vlie is an independent project, not affiliated with, sponsored by, or endorsed by the owners of the Java and Kotlin trademarks.</p>
+        <p>Java is a registered trademark of Oracle and/or its affiliates. Kotlin is a registered trademark of the Kotlin Foundation. Vlie is an independent project and is not affiliated with, sponsored by, or endorsed by either organization.</p>
     </footer>
 
     <script>

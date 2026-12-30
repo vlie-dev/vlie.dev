@@ -1,0 +1,43 @@
+# Vlie
+
+> Vlie is a native Rust type checker, language server, and command-line analyzer for Java® and Kotlin® with no JVM at runtime.
+
+Pronounced "vlee"—named after Vlieland, a Dutch island on the Vlie strait (from Old Dutch *vlieten*, "to flow"), keeping the island-naming tradition of Java and Kotlin.
+
+## Overview
+
+Vlie builds a unified semantic model for Java (8–27) and Kotlin (2.0–2.5 sources; reads compiled libraries back to Kotlin 1.0) with its own parser, HIR, constraint type inference, and control-flow/dataflow analysis—continuously verified against `javac` and `kotlinc`. It is a full semantic type checker, not a syntax-only or regex/tree-sitter indexer.
+
+- **Runtime architecture:** Thin CLI client (`vlie`) + warm multiplexed background daemon (`vlied`) built on Salsa incremental queries and an LMDB (`rkyv` zero-copy) persistent store. Sibling Git worktrees share immutable indexes and memory while isolating buffers and edits.
+- **Build tools:** Maven, Gradle (5.5+ and current, including Android debug variants), and Bazel (7–9). `vlie sync` reads modules, classpaths, and generated sources from the build tool; all analysis after sync runs natively without a JVM.
+- **Interfaces:**
+  - **LSP 3.18** for editors: Neovim (0.11+), Helix, Zed, Vim, Emacs, Sublime Text, and VS Code.
+  - **CLI** (`vlie check`, `def`, `refs`, `rename`, `refactor`, `fix`, `fmt`, `run`, `eval`) with `text`, `compact`, `json`, `sarif`, `github`, `gitlab`, and `agent` output formats.
+  - **MCP server** (`vlie mcp`, tool `vlie_eval`) and `vlie agent setup` for coding agents, with embedded Agent Skills (`vlie-cli`, `vlie-mcp`) and opt-in post-edit diagnostic hooks.
+- **Safe edits:** Atomic multi-file fixes, cross-language Java/Kotlin renames, and refactorings (`tx`) verified against an in-memory overlay (`--verify no_new_errors`) before writing to disk.
+- **Extensibility:** Sandboxed Starlark scripts, rules, and transforms (including bundled Lombok 1.18 support) plus a WebAssembly Component Model (WIT `vlie:ext@2.0.0`) runtime for binary plugins.
+- **License & Status:** Open source under Apache-2.0, currently in active pre-alpha (`0.0.4-pre-alpha`).
+
+## Quick Start
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/vlie-dev/vlie/main/install.sh | sh
+vlie sync --trust
+vlie check
+vlie agent setup
+```
+
+## Links
+
+- Website: https://vlie.dev/
+- GitHub Repository: https://github.com/vlie-dev/vlie
+- Releases: https://github.com/vlie-dev/vlie/releases
+- Getting Started Guide: https://github.com/vlie-dev/vlie/blob/main/guide/src/getting-started.md
+- CLI Reference: https://github.com/vlie-dev/vlie/blob/main/guide/src/cli.md
+- Coding Agents & MCP: https://github.com/vlie-dev/vlie/blob/main/guide/src/coding-agents.md
+- Scripts & Extensions: https://github.com/vlie-dev/vlie/blob/main/guide/src/scripts-and-rules.md
+- Architecture Specification: https://github.com/vlie-dev/vlie/blob/main/project/specs/SPC-0100-vlie-architecture.md
+
+## Trademarks
+
+Java is a registered trademark of Oracle and/or its affiliates. Kotlin is a registered trademark of the Kotlin Foundation. Vlie is an independent project and is not affiliated with, sponsored by, or endorsed by either organization.
