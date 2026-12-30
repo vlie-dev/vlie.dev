@@ -1,21 +1,20 @@
 # Vlie
 
-> Vlie is a native Rust type checker, language server, and command-line analyzer for Java® and Kotlin® with no JVM at runtime.
+> Vlie is a fast, memory-efficient native code intelligence platform for Java® and Kotlin® with no JVM at runtime.
 
 Pronounced "vlee"—named after Vlieland, a Dutch island on the Vlie strait (from Old Dutch *vlieten*, "to flow"), keeping the island-naming tradition of Java and Kotlin.
 
-## Overview
+## Features
 
-Vlie builds a unified semantic model for Java (8–27) and Kotlin (2.0–2.5 sources; reads compiled libraries back to Kotlin 1.0) with its own parser, HIR, constraint type inference, and control-flow/dataflow analysis—continuously verified against `javac` and `kotlinc`. It is a full semantic type checker, not a syntax-only or regex/tree-sitter indexer.
+Vlie provides compiler-accurate analysis, navigation, formatting, safe refactorings, and scripting for Java (8–27) and Kotlin (2.0–2.5 sources; reads compiled libraries back to 1.0), continuously verified against `javac` and `kotlinc`.
 
-- **Runtime architecture:** Thin CLI client (`vlie`) + warm multiplexed background daemon (`vlied`) built on Salsa incremental queries and an LMDB (`rkyv` zero-copy) persistent store. Sibling Git worktrees share immutable indexes and memory while isolating buffers and edits.
-- **Build tools:** Maven, Gradle (5.5+ and current, including Android debug variants), and Bazel (7–9). `vlie sync` reads modules, classpaths, and generated sources from the build tool; all analysis after sync runs natively without a JVM.
-- **Interfaces:**
-  - **LSP 3.18** for editors: Neovim (0.11+), Helix, Zed, Vim, Emacs, Sublime Text, and VS Code.
-  - **CLI** (`vlie check`, `def`, `refs`, `rename`, `refactor`, `fix`, `fmt`, `run`, `eval`) with `text`, `compact`, `json`, `sarif`, `github`, `gitlab`, and `agent` output formats.
-  - **MCP server** (`vlie mcp`, tool `vlie_eval`) and `vlie agent setup` for coding agents, with embedded Agent Skills (`vlie-cli`, `vlie-mcp`) and opt-in post-edit diagnostic hooks.
-- **Safe edits:** Atomic multi-file fixes, cross-language Java/Kotlin renames, and refactorings (`tx`) verified against an in-memory overlay (`--verify no_new_errors`) before writing to disk.
-- **Extensibility:** Sandboxed Starlark scripts, rules, and transforms (including bundled Lombok 1.18 support) plus a WebAssembly Component Model (WIT `vlie:ext@2.0.0`) runtime for binary plugins.
+- **Fast and light on memory:** Native binaries with instant startup, bounded memory, and zero JVM on the analysis path.
+- **Java and Kotlin together:** Unified diagnostics, type checking, cross-language navigation, completion, hover, inlay hints, and renames in mixed repositories.
+- **Build tool integration:** `vlie sync` imports Maven, Gradle (5.5+ and current, including Android debug variants), and Bazel (7–9) projects, including generated sources, while your build tool handles compilation and codegen.
+- **Warm Git worktrees:** Sibling worktrees share cached indexes and open warm in milliseconds while keeping edits and editor buffers isolated.
+- **CLI for humans, CI, and coding agents:** Incremental `vlie check` on changed files and dependents, `vlie fix`, `vlie rename`, `vlie refactor`, `vlie fmt`, and code navigation (`def`, `refs`, `symbols`, `hierarchy`, `hover`) with `text`, `compact`, `json`, `sarif`, `github`, `gitlab`, and `agent` output formats.
+- **Scriptable queries and verified edits:** Starlark scripts and transforms (`vlie run`, `vlie eval`), bundled Lombok 1.18 support, extensible plugins, and atomic edits verified before writing to disk with rollback support.
+- **Editors and coding agents:** LSP support for Neovim (0.11+), Helix, Zed, Vim, Emacs, Sublime Text, and VS Code; MCP server (`vlie mcp`, tool `vlie_eval`) and `vlie agent setup` for 15 coding agents with embedded Agent Skills and opt-in post-edit hooks.
 - **License & Status:** Open source under Apache-2.0, currently in active pre-alpha (`0.0.4-pre-alpha`).
 
 ## Quick Start
@@ -36,7 +35,6 @@ vlie agent setup
 - CLI Reference: https://github.com/vlie-dev/vlie/blob/main/guide/src/cli.md
 - Coding Agents & MCP: https://github.com/vlie-dev/vlie/blob/main/guide/src/coding-agents.md
 - Scripts & Extensions: https://github.com/vlie-dev/vlie/blob/main/guide/src/scripts-and-rules.md
-- Architecture Specification: https://github.com/vlie-dev/vlie/blob/main/project/specs/SPC-0100-vlie-architecture.md
 
 ## Trademarks
 

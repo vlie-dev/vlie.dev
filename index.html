@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Vlie: Native Rust type checker and language server for Java and Kotlin</title>
-    <meta name="description" content="Compiler-accurate Java (8–27) and Kotlin (2.0–2.5) type checker and language server in Rust. No JVM at runtime. LSP, CLI (SARIF), MCP, Starlark, and WebAssembly plugins.">
+    <title>Vlie: Fast, native code intelligence for Java and Kotlin</title>
+    <meta name="description" content="Fast, memory-efficient code intelligence for Java and Kotlin with no JVM at runtime. Diagnostics, navigation, safe refactorings, and scripting across your editor, CLI, CI, and coding agents.">
     <meta name="author" content="Andrew Vasilyev">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
     <link rel="canonical" href="https://vlie.dev/">
@@ -16,17 +16,17 @@
 
     <meta property="og:site_name" content="Vlie">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="Vlie: Native Rust type checker and language server for Java and Kotlin">
-    <meta property="og:description" content="Compiler-accurate Java and Kotlin type checker and language server in Rust. No JVM at runtime. LSP, CLI (SARIF), MCP, Starlark, and WebAssembly plugins.">
+    <meta property="og:title" content="Vlie: Fast, native code intelligence for Java and Kotlin">
+    <meta property="og:description" content="Fast, memory-efficient code intelligence for Java and Kotlin with no JVM at runtime. Diagnostics, navigation, safe refactorings, and scripting across your editor, CLI, CI, and coding agents.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://vlie.dev/">
     <meta property="og:image" content="https://vlie.dev/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Vlie — Native Rust type checker and language server for Java and Kotlin, no JVM at runtime">
+    <meta property="og:image:alt" content="Vlie — Fast, native code intelligence platform for Java and Kotlin with no JVM at runtime">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Vlie: Native Rust type checker and language server for Java and Kotlin">
-    <meta name="twitter:description" content="Compiler-accurate Java and Kotlin type checker and language server in Rust. No JVM at runtime. LSP, CLI (SARIF), and MCP.">
+    <meta name="twitter:title" content="Vlie: Fast, native code intelligence for Java and Kotlin">
+    <meta name="twitter:description" content="Fast, memory-efficient code intelligence for Java and Kotlin with no JVM at runtime. CLI, scripting, LSP, and MCP for editors, CI, and coding agents.">
     <meta name="twitter:image" content="https://vlie.dev/og.png">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#1e1e2e">
@@ -41,31 +41,30 @@
                 "name": "Vlie",
                 "url": "https://vlie.dev/",
                 "inLanguage": "en",
-                "description": "Native Rust type checker and language server for Java and Kotlin with no JVM at runtime."
+                "description": "Fast, memory-efficient native code intelligence platform for Java and Kotlin with no JVM at runtime."
             },
             {
                 "@type": "SoftwareApplication",
                 "@id": "https://vlie.dev/#software",
                 "name": "Vlie",
-                "alternateName": ["vlie-dev", "vlied"],
+                "alternateName": ["vlie-dev"],
                 "url": "https://vlie.dev/",
                 "downloadUrl": "https://github.com/vlie-dev/vlie/releases",
                 "codeRepository": "https://github.com/vlie-dev/vlie",
                 "softwareVersion": "0.0.4-pre-alpha",
-                "description": "Native Rust type checker and language server for Java (8–27) and Kotlin (2.0–2.5) with no JVM at runtime. Compiler-accurate diagnostics, navigation, completion, and verified atomic refactorings over LSP 3.18, CLI (SARIF), and MCP.",
+                "description": "Fast, memory-efficient native code intelligence platform for Java (8–27) and Kotlin (2.0–2.5) with no JVM at runtime. Compiler-accurate diagnostics, navigation, formatting, verified refactorings, and scripting across editors (LSP), CLI, CI (SARIF), and coding agents (MCP).",
                 "applicationCategory": "DeveloperApplication",
-                "applicationSubCategory": "Language Server and Static Type Checker",
+                "applicationSubCategory": "Code Intelligence Platform and Language Server",
                 "operatingSystem": "Linux, macOS, Windows",
-                "programmingLanguage": "Rust",
-                "keywords": "Java type checker, Kotlin type checker, Rust language server, LSP, MCP, Model Context Protocol, SARIF, static analysis, Starlark, WebAssembly, Maven, Gradle, Bazel, Lombok, Neovim, coding agents, no JVM",
+                "keywords": "Java code intelligence, Kotlin code intelligence, Java language server, Kotlin language server, Java type checker, Kotlin type checker, LSP, CLI, MCP, Model Context Protocol, SARIF, static analysis, Starlark scripting, Maven, Gradle, Bazel, Lombok, Neovim, coding agents, no JVM",
                 "featureList": [
-                    "Unified semantic model for Java 8–27 and Kotlin 2.0–2.5 verified against javac and kotlinc",
-                    "Zero JVM at runtime via thin vlie CLI and warm vlied daemon with Salsa and LMDB",
-                    "Shared indexes across Git worktrees",
-                    "Maven, Gradle, and Bazel project sync",
-                    "LSP 3.18, CLI with SARIF/GitHub/GitLab output, and MCP server for coding agents",
-                    "Atomic verified refactorings and fixes",
-                    "Starlark scripts (including Lombok 1.18) and WebAssembly Component Model plugins"
+                    "Fast, memory-efficient native binaries with no JVM at runtime",
+                    "Unified analysis for Java 8–27 and Kotlin 2.0–2.5 verified against javac and kotlinc",
+                    "Maven, Gradle, and Bazel project sync including mixed workspaces and generated sources",
+                    "Warm index sharing across Git worktrees",
+                    "Verified atomic fixes, cross-language renames, formatting, and refactorings",
+                    "Scriptable CLI with SARIF, GitHub, and GitLab reports, Starlark transforms, and Lombok support",
+                    "LSP for editors and MCP with agent setup and skills for coding agents"
                 ],
                 "license": "https://www.apache.org/licenses/LICENSE-2.0",
                 "isAccessibleForFree": true,
@@ -187,6 +186,27 @@
         }
         p {
             margin: 0 0 1.3rem;
+        }
+        ul {
+            margin: 0 0 1.3rem;
+            padding: 0;
+            list-style: none;
+        }
+        li {
+            margin: 0 0 0.75rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+        li::before {
+            content: "-";
+            position: absolute;
+            left: 0;
+            color: var(--prompt-color);
+            font-weight: bold;
+        }
+        strong {
+            color: var(--strong-color);
+            font-weight: 600;
         }
         a {
             color: var(--accent-color);
@@ -324,21 +344,23 @@
     <main>
         <h1>Vlie</h1>
 
-        <p>A native Rust type checker and language server for Java® and Kotlin®—compiler-accurate diagnostics, navigation, and verified refactorings with no JVM at runtime.</p>
+        <p>Fast, memory-efficient code intelligence for Java® and Kotlin®—with no JVM at runtime.</p>
 
         <h2 class="prompt">vlie --why</h2>
 
-        <p>Outside a full IDE, Java and Kotlin tooling forces an ugly trade-off: language servers that keep a memory-hungry JVM resident, or shallow syntax indexers without real type checking. Invoking <code>javac</code>, <code>kotlinc</code>, or Gradle on every change breaks interactive flow and stalls coding agents.</p>
+        <p>Outside a full IDE, Java and Kotlin tooling forces an ugly trade-off: language servers that consume gigabytes of memory and take minutes to warm up, or shallow syntax indexers that miss real errors. Running the compiler or build tool on every change breaks interactive flow and slows down coding agents.</p>
 
-        <p>Real repositories also rarely stop at one language or one checkout. Java and Kotlin live side by side across Maven, Gradle, and Bazel builds, multi-module graphs, and parallel Git worktrees.</p>
+        <h2 class="prompt">vlie --features</h2>
 
-        <h2 class="prompt">vlie --what</h2>
-
-        <p>Vlie builds a unified semantic model for Java 8–27 and Kotlin 2.0–2.5 (reading compiled libraries back to Kotlin 1.0), with its own parser, HIR, constraint type inference, and flow analysis—continuously tested against <code>javac</code> and <code>kotlinc</code>.</p>
-
-        <p>A thin <code>vlie</code> client talks to a warm <code>vlied</code> daemon backed by Salsa and LMDB, sharing indexes across Git worktrees while keeping buffers and edits isolated. One engine powers LSP 3.18 for editors (Neovim, Helix, Zed, Vim, Emacs, Sublime, VS Code), a CLI with SARIF, GitHub, and GitLab reports for CI, and an MCP server (<code>vlie_eval</code>) with <code>vlie agent setup</code> for coding agents.</p>
-
-        <p>Fixes, cross-language renames, and refactorings run as atomic transactions verified against an in-memory overlay before touching disk. Starlark scripts and transforms (including bundled Lombok 1.18 support) and a WebAssembly Component Model (WIT) runtime extend the engine without executing JVM bytecode. Maven, Gradle, and Bazel still handle compilation and codegen; <code>vlie sync</code> reads their project model, and everything after that runs natively.</p>
+        <ul>
+            <li><strong>Fast and light on memory:</strong> native binaries with instant startup, bounded memory, and zero JVM during analysis.</li>
+            <li><strong>Java and Kotlin together:</strong> compiler-accurate diagnostics, type checking, navigation, completion, hover, formatting, and inlay hints for Java 8–27 and Kotlin 2.0–2.5 (reading compiled libraries back to 1.0), verified against <code>javac</code> and <code>kotlinc</code>.</li>
+            <li><strong>Works with your build:</strong> <code>vlie sync</code> imports Maven, Gradle, and Bazel projects—including mixed workspaces, generated sources, and Android debug variants—while your build tool keeps handling compilation and codegen.</li>
+            <li><strong>Warm across Git worktrees:</strong> sibling checkouts share cached indexes and open warm in milliseconds, ideal for switching branches or running parallel coding agents.</li>
+            <li><strong>Safe fixes and refactorings:</strong> cross-language renames, quick fixes, and signature changes preview diffs first and verify edits before writing to disk, with rollback on failure.</li>
+            <li><strong>CLI and scripting for CI and agents:</strong> incremental checks on changed files and their dependents, SARIF/GitHub/GitLab reports, Starlark queries and bulk transforms, bundled Lombok support, and extensible plugins.</li>
+            <li><strong>Every editor and coding agent:</strong> LSP support for Neovim, Helix, Zed, Vim, Emacs, Sublime Text, and VS Code, plus an MCP server and <code>vlie agent setup</code> (skills and post-edit hooks) for coding agents.</li>
+        </ul>
 
         <h2 class="prompt">vlie --try</h2>
 
