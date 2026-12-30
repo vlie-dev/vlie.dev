@@ -187,27 +187,6 @@
         p {
             margin: 0 0 1.3rem;
         }
-        ul {
-            margin: 0 0 1.3rem;
-            padding: 0;
-            list-style: none;
-        }
-        li {
-            margin: 0 0 0.75rem;
-            padding-left: 1.2rem;
-            position: relative;
-        }
-        li::before {
-            content: "-";
-            position: absolute;
-            left: 0;
-            color: var(--prompt-color);
-            font-weight: bold;
-        }
-        strong {
-            color: var(--strong-color);
-            font-weight: 600;
-        }
         a {
             color: var(--accent-color);
         }
@@ -344,23 +323,19 @@
     <main>
         <h1>Vlie</h1>
 
-        <p>Fast, memory-efficient code intelligence for Java® and Kotlin®—with no JVM at runtime.</p>
+        <p>Fast, memory-efficient code intelligence for Java® and Kotlin®—no JVM at runtime.</p>
 
         <h2 class="prompt">vlie --why</h2>
 
-        <p>Outside a full IDE, Java and Kotlin tooling forces an ugly trade-off: language servers that consume gigabytes of memory and take minutes to warm up, or shallow syntax indexers that miss real errors. Running the compiler or build tool on every change breaks interactive flow and slows down coding agents.</p>
+        <p>Outside a full IDE, Java and Kotlin tooling is heavy and uneven. Language servers consume gigabytes of memory and take minutes to warm up, while lightweight indexers skip real type checking. Invoking the compiler or build tool on every edit breaks interactive flow and slows down coding agents.</p>
 
-        <h2 class="prompt">vlie --features</h2>
+        <h2 class="prompt">vlie --what</h2>
 
-        <ul>
-            <li><strong>Fast and light on memory:</strong> native binaries with instant startup, bounded memory, and zero JVM during analysis.</li>
-            <li><strong>Java and Kotlin together:</strong> compiler-accurate diagnostics, type checking, navigation, completion, hover, formatting, and inlay hints for Java 8–27 and Kotlin 2.0–2.5 (reading compiled libraries back to 1.0), verified against <code>javac</code> and <code>kotlinc</code>.</li>
-            <li><strong>Works with your build:</strong> <code>vlie sync</code> imports Maven, Gradle, and Bazel projects—including mixed workspaces, generated sources, and Android debug variants—while your build tool keeps handling compilation and codegen.</li>
-            <li><strong>Warm across Git worktrees:</strong> sibling checkouts share cached indexes and open warm in milliseconds, ideal for switching branches or running parallel coding agents.</li>
-            <li><strong>Safe fixes and refactorings:</strong> cross-language renames, quick fixes, and signature changes preview diffs first and verify edits before writing to disk, with rollback on failure.</li>
-            <li><strong>CLI and scripting for CI and agents:</strong> incremental checks on changed files and their dependents, SARIF/GitHub/GitLab reports, Starlark queries and bulk transforms, bundled Lombok support, and extensible plugins.</li>
-            <li><strong>Every editor and coding agent:</strong> LSP support for Neovim, Helix, Zed, Vim, Emacs, Sublime Text, and VS Code, plus an MCP server and <code>vlie agent setup</code> (skills and post-edit hooks) for coding agents.</li>
-        </ul>
+        <p>Vlie analyzes Java 8–27 and Kotlin 2.0–2.5 (reading compiled libraries back to 1.0) in a single model verified against <code>javac</code> and <code>kotlinc</code>. It handles diagnostics, navigation, completion, formatting, quick fixes, and cross-language refactorings—previewing diffs and verifying edits before writing to disk.</p>
+
+        <p>The same engine powers your editor over LSP, a scriptable CLI for terminals and CI (with incremental changed-file checks, SARIF/GitHub/GitLab output, and Starlark queries and transforms), and MCP with skills and post-edit hooks for coding agents. It ships with Lombok support and opens sibling Git worktrees warm without duplicating memory.</p>
+
+        <p>Maven, Gradle, and Bazel still run compilation and code generation. When the build changes, <code>vlie sync</code> reads modules, classpaths, and generated sources, and everything after that runs natively.</p>
 
         <h2 class="prompt">vlie --try</h2>
 
@@ -369,7 +344,7 @@ vlie sync --trust
 vlie check
 vlie agent setup</code></pre>
 
-        <p>Open source under Apache-2.0 in active pre-alpha. Explore the <a href="https://github.com/vlie-dev/vlie">repository</a>, <a href="https://github.com/vlie-dev/vlie/releases">releases</a>, and <a href="https://github.com/vlie-dev/vlie/blob/main/guide/src/getting-started.md">getting started guide</a>.</p>
+        <p>Open source under Apache-2.0 in active pre-alpha. See the <a href="https://github.com/vlie-dev/vlie">repository</a>, <a href="https://github.com/vlie-dev/vlie/releases">releases</a>, and <a href="https://github.com/vlie-dev/vlie/blob/main/guide/src/getting-started.md">getting started guide</a>.</p>
 
         <p class="dimmed">Pronounced "vlee"—named after Vlieland, a Dutch island on the Vlie strait (from Old Dutch <em>vlieten</em>, "to flow"), keeping the island-naming tradition of Java and Kotlin.</p>
 
