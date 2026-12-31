@@ -2,7 +2,7 @@
 
 > Vlie is a fast, memory-efficient native code intelligence platform for Java® and Kotlin® with no JVM at runtime.
 
-Pronounced "vlee"—named after Vlieland, a Dutch island on the Vlie strait (from Old Dutch *vlieten*, "to flow"), keeping the island-naming tradition of Java and Kotlin.
+Pronounced "flee" in Dutch (or "vlee" in English)—named after Vlieland, a Dutch island on the Vlie strait (from Old Dutch *vlieten*, "to flow"), keeping the island-naming tradition of Java and Kotlin.
 
 ## Features
 
@@ -15,7 +15,7 @@ Vlie provides compiler-accurate analysis, navigation, formatting, safe refactori
 - **CLI for humans, CI, and coding agents:** Incremental `vlie check` on changed files and dependents, `vlie fix`, `vlie rename`, `vlie refactor`, `vlie fmt`, and code navigation (`def`, `refs`, `symbols`, `hierarchy`, `hover`) with `text`, `compact`, `json`, `sarif`, `github`, `gitlab`, and `agent` output formats.
 - **Scriptable queries and verified edits:** Starlark scripts and transforms (`vlie run`, `vlie eval`), bundled Lombok 1.18 support, extensible plugins, and atomic edits verified before writing to disk with rollback support.
 - **Editors and coding agents:** LSP support for Neovim (0.11+), Helix, Zed, Vim, Emacs, Sublime Text, and VS Code; MCP server (`vlie mcp`, tool `vlie_eval`) and `vlie agent setup` for 15 coding agents with embedded Agent Skills and opt-in post-edit hooks.
-- **License & Status:** Open source under Apache-2.0, currently in active pre-alpha (`0.0.4-pre-alpha`).
+- **License & Status:** Open source under Apache-2.0, currently in active pre-alpha (`0.0.5-pre-alpha`).
 
 ## Quick Start
 
